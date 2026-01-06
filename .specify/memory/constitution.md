@@ -1,55 +1,70 @@
-# [PROJECT_NAME] Constitution
-<!-- Example: Spec Constitution, TaskFlow Constitution, etc. -->
+<!-- SYNC IMPACT REPORT:
+Version change: N/A → 1.0.0
+Modified principles: N/A (new constitution)
+Added sections: All sections (new constitution)
+Removed sections: N/A
+Templates requiring updates:
+  - .specify/templates/plan-template.md ✅ updated
+  - .specify/templates/spec-template.md ✅ updated
+  - .specify/templates/tasks-template.md ✅ updated
+  - .specify/templates/commands/*.md ⚠ pending
+Follow-up TODOs: None
+-->
+# In-Memory Console-Based Todo Application Constitution
 
 ## Core Principles
 
-### [PRINCIPLE_1_NAME]
-<!-- Example: I. Library-First -->
-[PRINCIPLE_1_DESCRIPTION]
-<!-- Example: Every feature starts as a standalone library; Libraries must be self-contained, independently testable, documented; Clear purpose required - no organizational-only libraries -->
+### Correctness
+All application behavior must match the defined requirements exactly. Code implementations MUST follow specifications precisely without adding unauthorized features or deviating from stated requirements.
 
-### [PRINCIPLE_2_NAME]
-<!-- Example: II. CLI Interface -->
-[PRINCIPLE_2_DESCRIPTION]
-<!-- Example: Every library exposes functionality via CLI; Text in/out protocol: stdin/args → stdout, errors → stderr; Support JSON + human-readable formats -->
+### Simplicity
+Code must be beginner-friendly and easy to reason about. All implementations SHOULD prioritize clarity over cleverness, with readable logic that can be easily understood and maintained by developers of all skill levels.
 
-### [PRINCIPLE_3_NAME]
-<!-- Example: III. Test-First (NON-NEGOTIABLE) -->
-[PRINCIPLE_3_DESCRIPTION]
-<!-- Example: TDD mandatory: Tests written → User approved → Tests fail → Then implement; Red-Green-Refactor cycle strictly enforced -->
+### Determinism
+No external dependencies, databases, or network calls are permitted. The application MUST run in a predictable, reproducible manner with no reliance on external systems or services.
 
-### [PRINCIPLE_4_NAME]
-<!-- Example: IV. Integration Testing -->
-[PRINCIPLE_4_DESCRIPTION]
-<!-- Example: Focus areas requiring integration tests: New library contract tests, Contract changes, Inter-service communication, Shared schemas -->
+### In-Memory Integrity
+All data must reside only in memory during runtime. The application MUST maintain data consistency within memory boundaries and accept that state resets on application restart.
 
-### [PRINCIPLE_5_NAME]
-<!-- Example: V. Observability, VI. Versioning & Breaking Changes, VII. Simplicity -->
-[PRINCIPLE_5_DESCRIPTION]
-<!-- Example: Text I/O ensures debuggability; Structured logging required; Or: MAJOR.MINOR.BUILD format; Or: Start simple, YAGNI principles -->
+### Extensibility
+Design should clearly support future migration to APIs and databases. Current implementations SHOULD be structured to allow easy extension for FastAPI backends, database persistence, and AI integration in later phases.
 
-### [PRINCIPLE_6_NAME]
+### Spec-Driven Development
+Implementation must strictly follow the approved specification. All code changes MUST align with documented requirements rather than assumptions or internal knowledge.
 
+## Additional Constraints
 
-[PRINCIPLE__DESCRIPTION]
+- Programming Language: Python (latest stable version)
+- Interface: Console / Terminal-based (CLI)
+- Data Storage: In-memory only (lists, dictionaries, or classes)
+- Architecture: Modular, readable, and well-structured
+- Naming Conventions: Clear, descriptive, and consistent
+- Error Handling: Graceful handling of invalid input
+- No Frameworks: Standard Python library only
+- No file system persistence
+- No database usage
+- No environment variables
+- No authentication
+- No third-party libraries
+- Must run with `python main.py`
+- Single-user application
+- No async or multithreading
+- Clear separation between: Data model, Business logic, User interaction
 
-## [SECTION_2_NAME]
-<!-- Example: Additional Constraints, Security Requirements, Performance Standards, etc. -->
+## Development Workflow
 
-[SECTION_2_CONTENT]
-<!-- Example: Technology stack requirements, compliance standards, deployment policies, etc. -->
-
-## [SECTION_3_NAME]
-<!-- Example: Development Workflow, Review Process, Quality Gates, etc. -->
-
-[SECTION_3_CONTENT]
-<!-- Example: Code review requirements, testing gates, deployment approval process, etc. -->
+- All CRUD operations (Create, Read, Update, Delete) must work correctly
+- Each Todo must include: Unique ID, Title, Optional description, Completion status
+- Menu-driven console interface required
+- Continuous loop until user exits
+- User input validation required
+- Inline comments explaining logic
+- Clear function docstrings
+- README-style explanation embedded as comments
+- Example usage shown in comments
 
 ## Governance
-<!-- Example: Constitution supersedes all other practices; Amendments require documentation, approval, migration plan -->
 
-[GOVERNANCE_RULES]
-<!-- Example: All PRs/reviews must verify compliance; Complexity must be justified; Use [GUIDANCE_FILE] for runtime development guidance -->
+This constitution serves as the governing document for all development activities in the In-Memory Console-Based Todo Application project. All code contributions, architectural decisions, and implementation choices MUST comply with the principles and constraints outlined above. Amendments to this constitution require explicit documentation of the change, approval from project maintainers, and a clear migration plan for existing code. All pull requests and code reviews must verify compliance with these principles before approval.
 
-**Version**: [CONSTITUTION_VERSION] | **Ratified**: [RATIFICATION_DATE] | **Last Amended**: [LAST_AMENDED_DATE]
-<!-- Example: Version: 2.1.1 | Ratified: 2025-06-13 | Last Amended: 2025-07-16 -->
+**Version**: 1.0.0 | **Ratified**: 2026-01-06 | **Last Amended**: 2026-01-06
